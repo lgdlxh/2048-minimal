@@ -1,53 +1,61 @@
-# 2048 · 极简版
+# 2048 · Minimal Edition
 
-一个无需安装、无需联网的 2048 小游戏。直接双击 `index.html` 即可游玩，也可以在线试玩：**<https://lgdlxh.github.io/2048-minimal/>**
+A minimal 2048 game that requires no installation and no network. Open `index.html` directly to play, or try it online: **<https://lgdlxh.github.io/2048-minimal/>**
 
 ![demo](https://img.shields.io/badge/demo-GitHub%20Pages-2f6f4e) ![javascript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e) [![engine tests](https://github.com/lgdlxh/2048-minimal/actions/workflows/test.yml/badge.svg)](https://github.com/lgdlxh/2048-minimal/actions/workflows/test.yml)
 
-## 预览
+[**English**](README.md) · [简体中文](README.zh-CN.md)
 
-![初始界面](preview/browser-initial.png)
+## Preview
 
-![达成 2048](preview/browser-win.png)
+![Initial screen](preview/browser-initial.png)
 
-## 特点
+![Reaching 2048](preview/browser-win.png)
 
-- **简约界面**：暖白纸感配色、克制的圆角与阴影，只保留游戏需要的信息。
-- **动作流畅**：方块滑动、合并、新方块出现都有独立动画；连续按键会缓冲下一步操作。
-- **记录最高分**：最高分写入浏览器 `localStorage`，下次打开仍然保留。
-- **2048 即成功**：首次合成 2048 时弹出成功提示，可以选择继续游戏，挑战更高数字。
-- **没有分数上限**：分数、方块数值都会继续增长，不设封顶。
-- **多端操作**：方向键 / WASD、手机滑动都可以；支持 `R` 快速开新局、`Enter` 确认弹窗。
-- **响应式**：桌面和手机浏览器均可使用。
+## Features
 
-## 运行
+- **Minimal interface:** warm paper-like palette, restrained radii and shadows; only the information the game needs.
+- **Smooth motion:** separate animations for tile slides, merges, and spawns; rapid key presses buffer the next move.
+- **Best score persistence:** the best score is saved in browser `localStorage` and survives reloads.
+- **2048 is a win, not the end:** reaching 2048 shows a success dialog; you can keep going for higher tiles.
+- **No score ceiling:** score and tile values keep growing without an upper limit.
+- **Multi-device controls:** arrow keys / WASD and touch swipes; `R` starts a new game, `Enter` confirms dialogs.
+- **Responsive:** works on desktop and mobile browsers.
 
-最简单的方式：双击 `index.html`（Windows 也可用 `启动2048.bat`）。
+## Run
 
-如果希望通过本地服务器运行（最高分在固定的 localhost 域下保存）：
+Simplest: double-click `index.html` (on Windows, `启动2048.bat` also works).
+
+To run via a local server (best score persists under a fixed localhost origin):
 
 ```bash
 cd 2048-minimal
 python -m http.server 8000
-# 打开 http://localhost:8000
+# open http://localhost:8000
 ```
 
-## 文件
+## Files
 
-- `index.html` — 页面结构
-- `styles.css` — 视觉与动画
-- `engine.js` — 纯游戏逻辑（移动、合并、生成、结束判断）
-- `app.js` — 界面渲染、输入、动画调度、最高分存储
-- `tests/engine.test.js` — 游戏引擎单元测试
-- `tests/browser-smoke.mjs` — 可选的浏览器冒烟测试（本机 Edge 无头模式，生成 `preview/` 截图）
+- `index.html` — page structure
+- `styles.css` — visuals and animations
+- `engine.js` — pure game logic (moves, merges, spawns, game-over detection)
+- `app.js` — rendering, input, animation scheduling, best-score storage
+- `tests/engine.test.js` — game-engine unit tests
+- `tests/browser-smoke.mjs` — optional browser smoke test (local headless Edge; generates `preview/` screenshots)
 
-## 测试
+## Tests
 
 ```bash
 node tests/engine.test.js
 ```
 
-预期输出 `11/11 engine tests passed.`
+Expected output: `11/11 engine tests passed.` The same command runs in GitHub Actions on pushes and pull requests (`.github/workflows/test.yml`).
+
+## Design notes
+
+- The engine is kept free of DOM code so moves and merges can be unit-tested with Node.
+- Input is queued so fast play does not drop moves while an animation is running.
+- No frameworks, no build step, no external requests: the game is a few static files.
 
 ## License
 
