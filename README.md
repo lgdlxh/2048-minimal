@@ -2,7 +2,7 @@
 
 一个无需安装、无需联网的 2048 小游戏。直接双击 `index.html` 即可游玩，也可以在线试玩：**<https://lgdlxh.github.io/2048-minimal/>**
 
-![demo](https://img.shields.io/badge/demo-GitHub%20Pages-2f6f4e) ![javascript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e) ![tests](https://img.shields.io/badge/tests-11%2F11%20passing-1f6feb)
+![demo](https://img.shields.io/badge/demo-GitHub%20Pages-2f6f4e) ![javascript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e) [![engine tests](https://github.com/lgdlxh/2048-minimal/actions/workflows/test.yml/badge.svg)](https://github.com/lgdlxh/2048-minimal/actions/workflows/test.yml)
 
 ## 预览
 
