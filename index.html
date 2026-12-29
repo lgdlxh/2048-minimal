@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>2048 · 极简版</title>
+    <meta
+      name="description"
+      content="一款简约、流畅的 2048 小游戏。自动记录最高分，达到 2048 后仍可继续挑战，分数没有上限。"
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <main class="app" aria-label="2048 游戏">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand__row">
+              <h1 class="brand__title">2048</h1>
+              <span class="badge" id="won-badge" hidden>
+                <span class="badge__dot" aria-hidden="true"></span>
+                已达成
+              </span>
+            </div>
+            <p class="tagline">合并数字，抵达 <span class="tagline__goal">2048</span></p>
+          </div>
+
+          <div class="scores">
+            <div class="score" id="score-card">
+              <span class="score__label">得分</span>
+              <strong class="score__value" id="score">0</strong>
+            </div>
+            <div class="score score--best" id="best-card">
+              <span class="score__label">最高</span>
+              <strong class="score__value" id="best">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <p class="hint">
+            <span class="hint__keys">方向键 / WASD 移动</span>
+            <span class="hint__touch">滑动屏幕移动</span>
+          </p>
+          <button class="new-game" id="new-game" type="button" title="开始新游戏（R）">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path
+                d="M13.2 6.1A5.6 5.6 0 1 0 13.1 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M13.4 2.9v3.5H9.9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>新游戏</span>
+          </button>
+        </div>
+
+        <div class="board-shell">
+          <div
+            class="board"
+            id="board"
+            role="group"
+            aria-label="4 × 4 数字棋盘"
+            aria-describedby="board-help"
+          >
+            <div class="grid" id="grid" aria-hidden="true"></div>
+            <div class="tiles" id="tiles" aria-hidden="true"></div>
+
+            <div
+              class="overlay"
+              id="overlay"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="overlay-title"
+              aria-describedby="overlay-text"
+              aria-hidden="true"
+            >
+              <div class="overlay__card">
+                <p class="overlay__eyebrow" id="overlay-eyebrow">目标达成</p>
+                <h2 class="overlay__title" id="overlay-title">2048</h2>
+                <p class="overlay__text" id="overlay-text"></p>
+                <div class="overlay__actions">
+                  <button class="btn btn--primary" id="overlay-primary" type="button">
+                    继续游戏
+                  </button>
+                  <button class="btn btn--ghost" id="overlay-secondary" type="button">
+                    重新开始
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="sr-only" id="board-help">
+            使用方向键或 WASD 移动方块，触摸屏可以滑动操作。相同数字的方块相撞时会合并。
+          </p>
+        </div>
+
+        <footer class="footer">
+          <p>达到 2048 即为成功，之后仍可继续 · 分数没有上限</p>
+          <p class="footer__sub">最高分自动保存在本机</p>
+        </footer>
+
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </main>
+    </div>
+
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
